@@ -520,6 +520,8 @@ def process_pair(args):
                  for x in (ssents[s].first_time, ssents[s].last_time) if x is not None]
         internal = feats[i:j - 1]
         rec = {
+            "src_lang": slang,
+            "trg_lang": tlang,
             "src_doc": from_doc,
             "trg_doc": to_doc,
             "seg": n,
@@ -642,9 +644,10 @@ def main(argv=None):
                         ".gz optional); may be repeated")
     p.add_argument("-z", "--zip", action="append", default=[],
                    help="zip file with subtitle XML (e.g. OPUS de.zip); may be repeated")
-    p.add_argument("--password", default=None,
-                   help="password for encrypted zip files "
-                        "(devtest-raw zips: OpenSubtitles2024-devtest)")
+    p.add_argument("--password-file", default=None,
+                   help="file with the password for encrypted zip files; "
+                        "alternatively set the environment variable "
+                        "OPUS_ZIP_PASSWORD (never pass passwords as arguments)")
     p.add_argument("-o", "--output", default="-",
                    help="output file (jsonl/tsv, .gz ok) or prefix (moses)")
     p.add_argument("-f", "--format", choices=["jsonl", "tsv", "moses"], default="jsonl")
@@ -702,6 +705,11 @@ def main(argv=None):
         opts.hard_break = None
     if not opts.dir and not opts.zip:
         opts.dir = ["."]
+    if opts.password_file:
+        with open(opts.password_file, encoding="utf-8") as f:
+            opts.password = f.read().strip()
+    else:
+        opts.password = os.environ.get("OPUS_ZIP_PASSWORD")
 
     def items():
         ndocs = 0

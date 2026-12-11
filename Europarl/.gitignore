@@ -1,0 +1,5 @@
+work/
+Europarl-*/
+*-paragraphs*/
+*-speakers*/
+__pycache__/

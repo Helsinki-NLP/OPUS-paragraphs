@@ -5,7 +5,7 @@
 #   make list-pairs                    language pairs in the OPUS release (+ size in MB)
 #   make all                           all language pairs: download, convert (jsonl), stats
 #   make LANGPAIRS="de-en fi-sv" all   some language pairs (OPUS order: de-en, not en-de)
-#   make UNIT=speaker all              join paragraphs of a speaker turn (up to MAX_SIZE tokens)
+#   make UNIT=paragraph all            one segment per aligned paragraph (default: speaker turns)
 #   make moses                         Moses-style plain text (not part of the HF release)
 #   make hf-card                       Hugging Face dataset card (${OUTDIR}/README.md)
 #   make hf-upload                     upload ${OUTDIR} to HF_REPO
@@ -23,7 +23,7 @@ OPUS_URL     ?= https://object.pouta.csc.fi/OPUS-${CORPUS}/${OPUS_RELEASE}
 
 ## paragraph: one segment per aligned paragraph (group)
 ## speaker:   consecutive aligned paragraphs of one speaker turn, up to MAX_SIZE
-UNIT     ?= paragraph
+UNIT     ?= speaker
 MAX_SIZE ?= 500
 
 ## markup of the documents (Europarl: <CHAPTER>, <SPEAKER ID=...>, <P>)

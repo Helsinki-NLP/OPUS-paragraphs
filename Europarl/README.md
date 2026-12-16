@@ -10,18 +10,18 @@ The tool is not specific to Europarl: the element names are options, so the same
 cd Europarl
 make list-pairs                       # language pairs of OPUS Europarl v8 (+ alignment size in MB)
 make LANGPAIRS="de-en fi-sv" all      # some language pairs (OPUS order: de-en, not en-de)
-make all                              # all 210 language pairs
-make UNIT=speaker all                 # longer segments: paragraphs of one speaker turn
+make all                              # all 210 language pairs (default UNIT=speaker: paragraphs of one speaker turn, up to 500 tokens)
+make UNIT=paragraph all               # shorter segments: one aligned paragraph each
 make moses                            # Moses-style plain text (not part of the HF release)
 make hf-card                          # dataset card (OUTDIR/README.md)
 make hf-upload                        # upload to HF_REPO (default Helsinki-NLP/Europarl-paragraphs)
 ```
 
 * The sentence alignments (`xml/xx-yy.xml.gz`) and the untokenized documents (`raw/xx.zip`) are downloaded from `https://object.pouta.csc.fi/OPUS-Europarl/v8/` to `work/v8/`. The raw zips are read directly, without unpacking. All 21 zips are about 1.9 GB, and the alignments for all pairs about 1.8 GB.
-* Output goes to `Europarl-paragraphs/train/xx-yy.jsonl.gz` (or `Europarl-speakers/` with `UNIT=speaker`), with `stats.train.tsv` for all pairs converted so far. Moses-style text goes to `Europarl-paragraphs-moses/train/xx-yy/train.{xx,yy,ids}`.
+* Output goes to `Europarl-speakers/train/xx-yy.jsonl.gz` (or `Europarl-paragraphs/` with `UNIT=paragraph`), with `stats.train.tsv` for all pairs converted so far. Moses-style text goes to `Europarl-speakers-moses/train/xx-yy/train.{xx,yy,ids}`.
 * de-en takes about 2 minutes with `JOBS=4`, after the download.
 
-Variables: `UNIT=paragraph|speaker`, `MAX_SIZE` (500 tokens), `SEGMENT_OPTS` (default `--same-speaker`), `PARA_OPTS` (markup), `JOBS`, `CORPUS`, `OPUS_RELEASE`, `OUTDIR`, `WORKDIR`, `HF_REPO`, `HF_GATED` (default `none`, because this is training data).
+Variables: `UNIT=speaker|paragraph` (default `speaker`), `MAX_SIZE` (500 tokens), `SEGMENT_OPTS` (default `--same-speaker`), `PARA_OPTS` (markup), `JOBS`, `CORPUS`, `OPUS_RELEASE`, `OUTDIR`, `WORKDIR`, `HF_REPO`, `HF_GATED` (default `none`, because this is training data).
 
 ## How paragraphs are aligned
 
